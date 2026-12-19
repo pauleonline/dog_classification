@@ -21,7 +21,7 @@ def load_model():
     return ConvNeXtTiny(include_top=True, weights="imagenet", input_shape=(IMG_SIZE, IMG_SIZE, 3),)
 
 @st.cache_data
-def load_dogs_dict(): return DogsDict = pd.read_excel(BASE_DIR / 'DogsDict_DE.xlsx')
+def load_dogs_dict(): return pd.read_excel(BASE_DIR / 'DogsDict_DE.xlsx')
 
 model    = load_model()
 DogsDict = load_dogs_dict()
