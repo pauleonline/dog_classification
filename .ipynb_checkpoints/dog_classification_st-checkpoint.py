@@ -42,7 +42,7 @@ def result_text(prediction, topx=5):
     lines.append(str.capitalize(DogsDict.iloc[arglist[0]]["Name"]))
     lines.append("=" * 20)
     for i in arglist:
-        name = str.capitalize(DogsDict.iloc[i]["clsidx"])
+        name = str.capitalize(DogsDict.iloc[i]["Name"])
         percent = f"{prediction[i] * 100:.1f}".replace(".", ",")
         lines.append(f"{name} mit {percent}%")
     return "\n".join(lines)
