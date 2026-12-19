@@ -12,7 +12,7 @@ IMG_SIZE = 224
 VON, BIS = 151, 268
 
 st.set_page_config(page_title="Hunderasse erkennen", page_icon="🐶")
-st.title("🐶 Welche Hunderasse ist das?")
+st.title("🐶 Welche Hunderasse bist Du?")
 
 @st.cache_resource
 def load_model():
@@ -39,10 +39,10 @@ def result_text(prediction, topx=5):
     arglist = prediction.argsort()[::-1][:topx]
 
     lines = ["Wahrscheinlichste Rasse:"]
-    lines.append(str.capitalize(DogsDict.iloc[arglist[0]]["Name"]))
+    lines.append(DogsDict.iloc[arglist[0]]["Name"])
     lines.append("=" * 20)
     for i in arglist:
-        name = str.capitalize(DogsDict.iloc[i]["Name"])
+        name = DogsDict.iloc[i]["Name"]
         percent = f"{prediction[i] * 100:.1f}".replace(".", ",")
         lines.append(f"{name} mit {percent}%")
     return "\n".join(lines)
