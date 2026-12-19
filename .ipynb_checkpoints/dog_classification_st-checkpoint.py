@@ -69,14 +69,25 @@ def draw_result_text(img, text, font, pos=(10, 10), padding=10):
     return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
 
 # --- Bild auswählen: hochladen oder direkt fotografieren ---
+
+if "active_source" not in st.session_state: st.session_state.active_source = None
+
+def mark_upload():
+    st.session_state.active_source = "upload"
+def mark_camera():
+    st.session_state.active_source = "camera"
+
 tab_upload, tab_camera = st.tabs(["📁 Bild auswählen", "📷 Foto machen"])
 
 with tab_upload:
-    uploaded = st.file_uploader("Bild hierher ziehen oder antippen", type=["jpg", "jpeg", "png", "bmp", "webp"],)
-with tab_camera:
-    camera_photo = st.camera_input("Foto aufnehmen")
+    uploaded = st.file_uploader("Bild hierher ziehen oder antippen", type=["jpg", "jpeg", "png", "bmp", "webp"], key="uploader", on_change=mark_upload,)
 
-source = uploaded or camera_photo
+with tab_camera:
+    camera_photo = st.camera_input("Foto aufnehmen", key="camera", on_change=mark_camera, )
+
+# Die zuletzt benutzte Quelle gewinnt
+if st.session_state.active_source == "camera": source = camera_photo
+else:                                          source = uploaded
 
 if source is not None:
     img = Image.open(source).convert("RGB")
@@ -87,7 +98,6 @@ if source is not None:
 
     size = max(14, int(min(img.size) / 40))
     result_img = draw_result_text(img, text, get_font(size))
-
     st.image(result_img, caption="Ergebnis", use_container_width=True)
     st.text(text)
 else:
