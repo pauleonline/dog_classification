@@ -11,8 +11,6 @@ from   tensorflow.keras.applications import ConvNeXtTiny
 IMG_SIZE = 224
 VON, BIS = 151, 268
 
-BASE_DIR = Path(__file__).parent
-
 st.set_page_config(page_title="Hunderasse erkennen", page_icon="🐶")
 st.title("🐶 Welche Hunderasse ist das?")
 
@@ -21,7 +19,7 @@ def load_model():
     return ConvNeXtTiny(include_top=True, weights="imagenet", input_shape=(IMG_SIZE, IMG_SIZE, 3),)
 
 @st.cache_data
-def load_dogs_dict(): return pd.read_excel(BASE_DIR / 'DogsDict_DE.xlsx')
+def load_dogs_dict(): return pd.read_excel('DogsDict_DE.xlsx')
 
 model    = load_model()
 DogsDict = load_dogs_dict()
